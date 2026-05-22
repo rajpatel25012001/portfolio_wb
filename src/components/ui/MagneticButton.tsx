@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ReactNode, useRef } from "react";
+import React, { ReactNode, useRef } from "react";
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -9,6 +9,8 @@ interface MagneticButtonProps {
   href?: string;
   onClick?: () => void;
   strength?: number;
+  disabled?: boolean;
+  style?: React.CSSProperties;
 }
 
 export default function MagneticButton({
@@ -17,6 +19,8 @@ export default function MagneticButton({
   href,
   onClick,
   strength = 0.3,
+  disabled,
+  style,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
@@ -51,7 +55,9 @@ export default function MagneticButton({
         href={href}
         onClick={onClick}
         className={className}
-        style={{ display: "inline-flex" }}
+        style={{ display: "inline-flex", ...style }}
+        disabled={Component === "button" ? disabled : undefined}
+        aria-disabled={disabled}
       >
         {children}
       </Component>
